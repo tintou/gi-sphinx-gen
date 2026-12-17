@@ -1,0 +1,16 @@
+#!/usr/bin/env python3
+"""Generate MyST markdown (Sphinx domain directives) from a GObject-Introspection .gir file."""
+
+import os
+import sys
+
+here = os.path.dirname(os.path.realpath(__file__))
+for candidate in (here, os.path.join(here, "..", "share", "gi-sphinx-gen")):
+    if os.path.isdir(os.path.join(candidate, "gi_sphinx_gen")):
+        sys.path.insert(0, candidate)
+        break
+
+from gi_sphinx_gen.cli import main  # noqa: E402
+
+if __name__ == "__main__":
+    main()

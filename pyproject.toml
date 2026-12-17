@@ -1,0 +1,17 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "gi-sphinx-gen"
+version = "0.1.0"
+description = "Generate MyST markdown for Sphinx from GObject-Introspection .gir files"
+readme = "README.md"
+requires-python = ">=3.8"
+dependencies = []
+
+[project.scripts]
+gi-sphinx-gen = "gi_sphinx_gen.cli:main"
+
+[tool.setuptools]
+packages = ["gi_sphinx_gen"]
